@@ -32,14 +32,10 @@ jobs:
         run: |
           gcloud auth list
 
-      - name: Create Artifact Registry Repository
+      - name: Create Bucket
         run: |
-          if ! gcloud artifacts repositories describe cloudrun-app-repo --location=us-central1 > /dev/null 2>&1; then
-            echo "Repository does not exist. Creating..."
-            gcloud artifacts repositories create cloudrun-app-repo \
-              --repository-format=docker \
-              --location=us-central1 \
-              --description="Docker repository for Cloud Run application"
-          else
-            echo "Repository cloudrun-app-repo already exists."
-          fi    
+         gcloud storage buckets create gs://test-test-test-bucket \
+           --location=us-central1 \
+           --default-storage-class=standard \
+           --uniform-bucket-level-access
+
