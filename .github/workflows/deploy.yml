@@ -34,7 +34,7 @@ jobs:
 
       - name: Create Bucket
         run: |
-         gcloud storage buckets create gs://test-test-test-bucket \
+         gcloud storage buckets create gs://test-test-testyfyucfjyvvkyvkyjcjtci-bucket \
            --location=us-central1 \
            --default-storage-class=standard \
            --uniform-bucket-level-access
