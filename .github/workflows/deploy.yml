@@ -1,4 +1,4 @@
-name: Deploy to Cloud Run
+name: Create a bucket to test
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
 
       - name: Create Bucket
         run: |
-         gcloud storage buckets create gs://test-test-testyfyucfjyvvkyvkyjcjtci-bucket \
+         gcloud storage buckets create gs://ASDFUCIOUGCLWYCG;WCUGHWVCWCUHWI \
            --location=us-central1 \
            --default-storage-class=standard \
            --uniform-bucket-level-access
