@@ -34,7 +34,7 @@ jobs:
 
       - name: Create Bucket
         run: |
-         gcloud storage buckets create gs://ASDFUCIOUGCLWYCG;WCUGHWVCWCUHWI \
+         gcloud storage buckets create gs://my-test-bucket-amaljose \
            --location=us-central1 \
            --default-storage-class=standard \
            --uniform-bucket-level-access
