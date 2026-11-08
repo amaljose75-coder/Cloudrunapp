@@ -1,0 +1,26 @@
+# Compiled provider plugins and module cache (can be hundreds of MBs)
+.terraform/
+
+# Terraform state files (NEVER commit these; they can contain secrets/passwords)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Transient lock files created during runs
+.terraform.tfstate.lock.info
+
+# Variable definition files that might contain secrets
+*.tfvars
+*.tfvars.json
+
+# Plan files (can contain unencrypted sensitive attributes)
+*.tfplan
+*tfplan*
+
+# CLI configuration files
+.terraformrc
+terraform.rc
+
+# Crash logs
+crash.log
+crash.*.log
