@@ -23,7 +23,7 @@ provider "google" {
 
 terraform {
   backend "gcs" {
-    bucket  = "state-bucket-amaljose" 
-    prefix  = "terraform/state"
+    bucket = "state-bucket-amaljose"
+    prefix = "terraform/state"
   }
 }
