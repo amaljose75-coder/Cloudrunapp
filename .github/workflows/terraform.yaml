@@ -1,10 +1,10 @@
 name: Terraform IaC Pipeline
 
 on:
+  pull_request:
+    branches: [ main ]
   push:
-    branches:
-      - main
-  workflow_dispatch:
+    branches: [ main ]
 
 jobs:
   terraform:
@@ -17,6 +17,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Run Checkov Security Scan
+        uses: bridgecrewio/checkov-action@master
+        with:
+          framework: terraform
+          soft_fail: false
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
@@ -32,8 +38,18 @@ jobs:
       - name: Terraform Init
         run: terraform init
 
+      - name: Check Code Formatting
+        run: terraform fmt -check
+
+      - name: Validate Configuration Syntax
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan
+
       - name: Terraform Plan
         run: terraform plan
 
       - name: Terraform Apply
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: terraform apply -auto-approve

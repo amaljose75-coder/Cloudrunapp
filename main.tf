@@ -13,13 +13,13 @@ provider "google" {
   region  = "us-central1"
 }
 
-resource "google_storage_bucket" "my_bucket" {
-  name                     = "amaljose-first-bucket" # Must be globally unique, e.g. devops-lab-bucket-<project-id>
-  location                 = "US"
-  force_destroy            = true
-  public_access_prevention = "enforced"
-  uniform_bucket_level_access = true
-}
+# resource "google_storage_bucket" "my_bucket" {
+#   name                     = "amaljose-first-bucket" # Must be globally unique, e.g. devops-lab-bucket-<project-id>
+#   location                 = "US"
+#   force_destroy            = true
+#   public_access_prevention = "enforced"
+#   uniform_bucket_level_access = true
+# }
 
 terraform {
   backend "gcs" {
